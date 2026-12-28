@@ -1,0 +1,96 @@
+Hole_ID,From_m,To_m,Rock_type
+GM-01,0,3.1,Soil
+GM-01,3.1,17.2,Saprolite
+GM-01,17.2,30.2,Schist
+GM-01,30.2,35.4,Altered schist
+GM-01,35.4,40.8,Quartz vein
+GM-01,40.8,46,Altered schist
+GM-01,46,82,Granite
+GM-02,0,3,Soil
+GM-02,3,17.4,Saprolite
+GM-02,17.4,23.2,Dolerite
+GM-02,23.2,67.9,Schist
+GM-02,67.9,73,Altered schist
+GM-02,73,78.4,Quartz vein
+GM-02,78.4,83.5,Altered schist
+GM-02,83.5,134,Granite
+GM-03,0,3.1,Soil
+GM-03,3.1,23,Saprolite
+GM-03,20,60.3,Schist
+GM-03,60.3,70.9,Dolerite
+GM-03,70.9,99,Schist
+GM-03,99,104.1,Altered schist
+GM-03,104.1,109.5,Quartz vein
+GM-03,109.5,114.6,Altered schist
+GM-03,114.6,177,Granite
+GM-04,0,3.1,Soil
+GM-04,3.1,18.3,Saprolite
+GM-04,18.3,35.5,Schist
+GM-04,35.5,40.6,Altered schist
+GM-04,40.6,48.4,Quartz vein
+GM-04,48.4,53.5,Altered schist
+GM-04,53.5,83,Granite
+GM-05,0,3,Soil
+GM-05,3,16.7,Saprolite
+GM-05,16.7,31.1,Schist
+GM-05,31.1,42.2,Dolerite
+GM-05,42.2,75.7,Schist
+GM-05,75.7,80.8,Altered schist
+GM-05,80.8,88.6,Quartz vein
+GM-05,88.6,93.8,Altered schist
+GM-05,93.8,128,Granite
+GM-06,0,3,Soil
+GM-06,3,22.2,Saprolite
+GM-06,22.2,80.9,Schist
+GM-06,80.9,91.7,Dolerite
+GM-06,91.7,108.6,Schist
+GM-06,108.6,113.7,Altered schist
+GM-06,113.7,121.3,Quartz vein
+GM-06,121.3,126.4,Altered schist
+GM-06,126.4,178,Granite
+GM-07,0,3,Soil
+GM-07,3,19.3,Saprolite
+GM-07,19.3,33.1,Schist
+GM-07,33.1,38.3,Altered schist
+GM-07,38.3,48.5,Quartz vein
+GM-07,48.5,53.7,Altered schist
+GM-07,53.7,185,Granite
+GM-08,0,3,Soil
+GM-08,3,15.7,Saprolite
+GM-08,15.7,42.5,Schist
+GM-08,42.5,53.8,Dolerite
+GM-08,53.8,70.8,Schist
+GM-08,70.8,76,Altered schist
+GM-08,76,86.2,Quartz vein
+GM-08,86.2,91.4,Altered schist
+GM-08,91.4,127,Granite
+GM-09,0,3,Soil
+GM-09,3,20.6,Saprolite
+GM-09,20.6,95.8,Schist
+GM-09,95.8,106.2,Dolerite
+GM-09,106.2,111.4,Altered schist
+GM-09,111.4,121.6,Quartz vein
+GM-09,121.6,126.7,Altered schist
+GM-09,126.7,176,Granite
+GM-10,0,3.1,Soil
+GM-10,3.1,21.8,Saprolite
+GM-10,21.8,26,Schist
+GM-10,26,31.1,Altered schist
+GM-10,31.1,38.2,Quartz vein
+GM-10,38.2,43.3,Altered schist
+GM-10,43.3,79,Granite
+GM-11,0,3.1,Soil
+GM-11,3.1,15.9,Saprolite
+GM-11,15.9,53.2,Schist
+GM-11,53.2,63.7,Dolerite
+GM-11,63.7,68.8,Altered schist
+GM-11,68.8,76,Quartz vein
+GM-11,76,81.2,Altered schist
+GM-11,81.2,131,Granite
+GM-12,0,3,Soil
+GM-12,3,19.7,Saprolite
+GM-12,19.7,99.7,Schist
+GM-12,99.7,104.8,Altered schist
+GM-12,104.8,112.3,Quartz vein
+GM-12,112.3,117.4,Altered schist
+GM-12,117.4,179,Granite

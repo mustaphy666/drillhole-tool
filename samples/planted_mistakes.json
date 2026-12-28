@@ -1,0 +1,15 @@
+[
+ "S26590: gold 10 times too high",
+ "S26350: gold left blank",
+ "S26068: copper digits swapped",
+ "GM-11: From and To swapped",
+ "GM-4 typed for GM-04",
+ "GM-10: a sample ID used twice",
+ "GM-09: azimuth 19 at 60 m",
+ "GM-12: survey missing",
+ "GM-07: last rock interval deeper than the hole",
+ "GM-03: rock intervals overlap",
+ "Q534: standard GEO-H sent instead of GEO-L",
+ "Q562: blank contaminated by the rich sample before it",
+ "Q580: this standard and the next one read low"
+]

@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Geomodel drillhole tool</title>
+<meta name="claude:search" content="A drillhole tool that takes a drilling project from raw files to a finished report. The person adds collar, survey, geology, assay and lab files, or uses the made-up sample project, then checks the data, views a map, cross-sections and hole logs, makes a rough tonnage and grade estimate, and saves a PDF report. Bright yellow header with six tabs above the drawings. Also known as drillhole database, section plotting, strip log or significant intercept software.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;600;700&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#1a1a19);--ink:light-dark(#141414,#f2f2ee);--soft:light-dark(#5c5c58,#b0b0a9);--line:light-dark(#dededa,#393937);--plane:light-dark(#f1f1ee,#262624);--red:light-dark(#b3241c,#ff9a8a);--mark:#ffe600}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Hanken Grotesk",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;overflow-x:clip}
+header,main{padding-inline:max(4vw,16px)}header>*,main>*{max-width:1240px;margin-inline:auto}
+header{background:var(--mark);color:#141414;padding-top:22px}
+h1,h2,h3{line-height:1.1;margin:0;font-weight:700;text-wrap:balance}h1{font-size:clamp(28px,5vw,42px)}h2{font-size:clamp(23px,3.4vw,30px)}h3{font-size:19px;margin-top:32px}
+header p{margin-block:6px 14px}
+nav{display:flex;overflow-x:auto;gap:2px;scrollbar-width:none}nav::-webkit-scrollbar{display:none}
+nav a{flex:none;padding:11px 13px;min-height:46px;color:#141414;text-decoration:none;font-weight:600;border-radius:5px 5px 0 0}
+nav a[aria-current]{background:var(--bg);color:var(--ink)}nav a:focus-visible{outline:3px solid #141414;outline-offset:-4px}nav a[aria-current]:focus-visible{outline-color:var(--ink)}
+main{padding-block:22px 56px}
+.row{display:flex;flex-wrap:wrap;gap:10px 14px;align-items:end;margin-block:14px}
+label{font-weight:600;font-size:14px;display:block}
+input,select,button,.pickfile{font:inherit;font-size:16px;font-weight:400;min-height:44px;border:1px solid var(--soft);border-radius:4px;background:var(--bg);color:inherit;padding:0 11px}
+label input,label select{display:block;width:100%;margin-top:3px}
+button,.pickfile{cursor:pointer;font-weight:600}.main,.pickfile{background:#141414;color:#fff;border-color:#141414}
+:root[data-theme=dark] :is(.main,.pickfile){background:var(--mark);color:#141414}@media(prefers-color-scheme:dark){:root:not([data-theme=light]) :is(.main,.pickfile){background:var(--mark);color:#141414}}
+button:disabled{opacity:.45;cursor:default}:is(button,input,select,summary,.pickfile:focus-within):focus-visible,.pickfile:focus-within{outline:3px solid light-dark(#1757ac,#8cc4f5);outline-offset:2px}
+.step{display:flex;align-items:end;gap:4px}.step label{width:min(56vw,300px)}.step button{width:44px;padding:0;font-size:20px}
+.num{width:112px}
+.two{display:grid;grid-template-columns:minmax(0,1.75fr) minmax(0,1fr);gap:28px;align-items:start}.two h3{margin-top:0}
+.scroll{overflow-x:auto}svg{display:block;font-family:"Helvetica Neue",Helvetica,Arial,sans-serif;touch-action:manipulation}.hit svg{cursor:crosshair}
+.read{background:var(--plane);padding:9px 12px;border-radius:4px;margin-block:10px;min-height:46px;display:flex;flex-wrap:wrap;gap:4px 14px;align-items:center;justify-content:space-between}.read button{min-height:36px}
+.legend{display:flex;flex-wrap:wrap;gap:3px 14px;font-size:14px;margin-block:8px}.legend b{flex-basis:100%}.legend i{display:inline-block;width:13px;height:13px;border-radius:2px;margin-right:6px;vertical-align:-1px}
+.note{color:var(--soft);font-size:14px;max-width:75ch;margin-block:8px}
+table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}th,td{text-align:left;padding:8px 10px 8px 0;border-bottom:1px solid var(--line);vertical-align:top}th{font-size:14px;border-color:var(--ink)}.n{text-align:right}
+#found{max-width:860px}#found td small{color:var(--red);display:block}td button{min-height:32px;border:0;padding:0;text-decoration:underline;background:none}
+ul.items{list-style:none;padding:0;margin:14px 0 0}.items li{display:grid;grid-template-columns:120px minmax(0,1.5fr) minmax(0,1fr);gap:2px 22px;padding:12px 0;border-top:1px solid var(--line)}.items p{margin:0}.items small{color:var(--soft);font-size:14px;overflow-wrap:anywhere}.p3{color:var(--red);font-weight:700}
+.bars{max-width:860px;margin-top:12px}.bars div{display:grid;grid-template-columns:minmax(0,130px) minmax(0,1fr) 70px;gap:12px;align-items:center;padding:4px 0}.bars i{display:block;height:16px;border-radius:0 4px 4px 0;min-width:2px}
+.big{font-size:clamp(20px,3vw,26px);font-weight:700;line-height:1.25;max-width:32em;margin-block:4px 10px}
+.fields{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:12px 16px;margin-block:14px}
+.tick{display:flex;align-items:center;gap:10px;font-size:16px;font-weight:400;min-height:44px}.tick input{width:22px;min-height:22px;margin:0;flex:none}
+.charts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,400px),1fr));gap:26px 34px;margin:16px 0}.charts>div{min-width:0}.charts h4{margin:0;font-size:1rem}.charts p{margin:4px 0 8px}
+details{border-top:1px solid var(--line)}summary{min-height:48px;padding-block:11px;cursor:pointer;font-weight:600;overflow-wrap:anywhere}
+.pickfile{display:inline-flex;align-items:center;position:relative;overflow:hidden}.pickfile input{position:absolute;inset:0;opacity:0;cursor:pointer;height:100%}
+#readylist{max-width:860px}#readylist td:first-child{width:1.6em;font-weight:700}#readylist td:nth-child(2){font-weight:600;width:11em}.miss{color:var(--red)}#readygo{display:flex;flex-wrap:wrap;gap:4px 22px}#readygo a{color:inherit;font-weight:600;padding-block:10px}
+.warn{background:var(--mark);color:#141414;padding:11px 14px;border-radius:4px;margin:0 0 14px}
+#msg{background:var(--plane);border-left:4px solid var(--red);padding:10px 14px}
+[hidden]{display:none!important}
+@media(max-width:900px){.two{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.items li{grid-template-columns:minmax(0,1fr)}nav{display:grid;grid-template-columns:repeat(3,1fr);margin-inline:-6px}nav a{text-align:center;padding-inline:4px}nav a[aria-current]{border-radius:5px}nav{padding-bottom:6px}th,td{font-size:15px}}
+</style></head><body>
+<header><h1 id="title">Geomodel drillhole tool</h1><p id="about">Loading the sample project…</p>
+<nav aria-label="Parts of the tool"><a href="#sections">Sections</a><a href="#logs">Logs</a><a href="#check" id="tabcheck">Check</a><a href="#estimate">Estimate</a><a href="#report">Report</a><a href="#files">Files</a></nav></header>
+<main>
+<p id="msg" role="alert" hidden></p>
+
+<section data-tab="sections">
+<div class="row"><div class="step"><button type="button" id="secprev" aria-label="Previous section">‹</button><label>Section<select id="sec"></select></label><button type="button" id="secnext" aria-label="Next section">›</button></div>
+<label>Result shown<select id="el"></select></label><label class="num">Cut-off<input id="cut" inputmode="decimal" autocomplete="off"></label></div>
+<div class="two"><div><div class="scroll hit" id="secdraw"></div>
+<div class="read"><span id="secread" aria-live="polite"></span><button type="button" id="seclog" hidden>Open log</button></div>
+<div class="row"><button type="button" id="zoomin">Zoom in</button><button type="button" id="zoomout">Zoom out</button></div>
+<div class="legend" id="rocks"></div><div class="legend" id="grades"></div></div>
+<div><h3>Map</h3><p class="note" id="mapnote">The yellow band is the section shown. Tap a hole to open its log.</p><div class="hit" id="mapdraw"></div></div></div>
+<details id="moresec"><summary>Change how sections and intersections are made</summary><div class="fields">
+<label>Section direction, degrees from north<input id="azi" inputmode="decimal" autocomplete="off"></label><label>Section width, <span class="u">m</span><input id="wid" inputmode="decimal" autocomplete="off"></label>
+<label>Shortest intersection, <span class="u">m</span><input id="minlen" inputmode="decimal" autocomplete="off"></label><label>Low grade allowed inside, <span class="u">m</span><input id="waste" inputmode="decimal" autocomplete="off"></label></div>
+<button type="button" id="reset">Use the suggested settings</button><p class="note">Holes are grouped into sections by where they start. A section shows every hole that passes within half its width.</p></details>
+</section>
+
+<section data-tab="logs" hidden>
+<div class="row"><div class="step"><button type="button" id="holeprev" aria-label="Previous hole">‹</button><label>Hole<select id="hole"></select></label><button type="button" id="holenext" aria-label="Next hole">›</button></div></div>
+<p id="holeabout"></p><div class="read"><span id="logread" aria-live="polite"></span></div><div class="hit" id="logdraw"></div>
+<p class="note" id="lognote"></p>
+<details><summary>Every sample in this hole</summary><div class="scroll" id="samples"></div></details>
+</section>
+
+<section data-tab="check" hidden><p class="big" id="checksum"></p>
+<div id="checkbox1"><h3>Drilling tables</h3><ul class="items" id="found1"></ul></div>
+<div id="controlbox"><h3 id="controlhead" tabindex="-1">Control samples</h3><p id="controlsum"></p><ul class="items" id="found3"></ul>
+<div id="controlbody"><label>Result shown in the charts<select id="cel"></select></label><div class="read"><span id="controlread" aria-live="polite"></span></div><div class="legend" id="controllegend"></div>
+<div class="charts" id="controldraw"></div>
+<details><summary>Change the limits</summary><p class="note">These are common starting values. A project may have its own.</p><div class="fields"><label>Blank limit, times the lab's lower limit<input id="l-blank" inputmode="decimal" autocomplete="off"></label><label>Lab repeats should agree within, %<input id="l-lab" inputmode="decimal" autocomplete="off"></label><label>Coarse duplicates within, %<input id="l-coarse" inputmode="decimal" autocomplete="off"></label><label>Field duplicates within, %<input id="l-field" inputmode="decimal" autocomplete="off"></label></div><button type="button" id="limitreset">Use the starting limits</button></details>
+<details><summary>What control samples are</summary><p class="note">A standard is bought material with a known (certified) grade. The lab's result should be close to it. A blank holds almost no metal, so a high result means metal got in from somewhere else. A duplicate or repeat is the same sample tested twice, so both results should be close. Results outside three standard deviations of the certified value fail, and two out of three in a row outside two on the same side are a warning.</p></details></div></div>
+<h3>Sample table against the lab</h3><p id="labsum"></p><ul class="items" id="found2"></ul><button type="button" id="more2" hidden>Show all</button>
+<p class="note">The tool never changes your files. Correct the original file, then add it again under Files.</p></section>
+
+<section data-tab="estimate" hidden><p class="warn"><b>A rough estimate, for learning.</b> It is not a JORC resource or reserve. Reporting one needs a Competent Person to check the work and sign it off. The tonnes depend mostly on where you draw the ore zone, and the tool's suggestion can be several times too small or too large.</p>
+<p id="esttext" role="status"></p><div id="estbody"><p class="big" id="estbig"></p><p id="estrange"></p><div id="estdoubt" class="read"><div><b id="esthow"></b><ul id="estwhy"></ul></div></div>
+<h3>The ore zone</h3><p class="note">The estimate counts only the rock inside this zone. The tool suggests where it starts and ends in each hole from the grades. Rock types and what you know of the area should decide the rest. Drag a yellow dot along its hole, or tap a hole and type the depths.</p>
+<div class="two"><div><div class="row"><div class="step"><button type="button" id="estprev" aria-label="Previous section">‹</button><label>Section<select id="estsec"></select></label><button type="button" id="estnext" aria-label="Next section">›</button></div></div>
+<div class="scroll hit" id="estdraw"></div><div class="row"><button type="button" id="estin">Zoom in</button><button type="button" id="estout">Zoom out</button></div><div class="legend" id="estrocks"></div><div class="legend" id="estlegend"></div></div>
+<div><div class="row"><label>Hole<select id="zonehole"></select></label></div><div class="row"><label class="num">Zone from, <span class="u">m</span><input id="zonefrom" inputmode="decimal" autocomplete="off"></label><label class="num">Zone to, <span class="u">m</span><input id="zoneto" inputmode="decimal" autocomplete="off"></label></div>
+<p id="zonesay" aria-live="polite"></p><div class="row"><button type="button" id="zonenone">Zone is not in this hole</button><button type="button" id="zoneback">Use the suggestion here</button><button type="button" id="zoneall">Use all suggestions</button></div>
+<h3>If the zone is drawn at another grade</h3><p class="note">A lower edge takes in more rock at a poorer grade. These use the suggested zones, not your changes.</p><table id="esttable"></table></div></div>
+<h3>Settings</h3><p class="note">These are suggestions worked out from your holes, except the density, which is a common starting value. The result can change a lot when you change them.</p><div class="fields">
+<label><span id="limitname">Lowest grade at the edge of the zone</span><input id="e-limit" inputmode="decimal" autocomplete="off"></label>
+<label>Slope of the layer (dip), degrees<input id="e-dip" inputmode="decimal" autocomplete="off"></label><label>Slopes towards, degrees from north<input id="e-dipDirection" inputmode="decimal" autocomplete="off"></label>
+<label><span id="reachname">Reach around holes</span><input id="e-reach" inputmode="decimal" autocomplete="off"></label><label>Density, tonnes per cubic metre<input id="e-density" inputmode="decimal" autocomplete="off"></label>
+<label>Limit very high results to (optional)<input id="e-topCut" inputmode="decimal" autocomplete="off"></label></div><button type="button" id="estreset">Use the suggested settings</button>
+<h3>How it works</h3><p class="note">The zone is treated as one layer. Between the holes, its position and thickness are worked out from the holes around, with closer ones counting more. A hole without the zone thins it to nothing. The grade comes from every sample inside the zone, rich or poor. Tonnes are the volume times the density. The simpler method gives every place the thickness and grade of its nearest hole.</p></div></section>
+
+<section data-tab="report" hidden><p class="big" id="best"></p>
+<div class="fields"><label>Project name<input id="project" autocomplete="off"></label><label>Place<input id="place" autocomplete="off"></label><label>Prepared by<input id="author" autocomplete="off"></label></div>
+<label class="tick"><input type="checkbox" id="withlogs" checked>Include a log of every hole</label><label class="tick" id="estline"><input type="checkbox" id="withest" checked>Include the rough estimate</label>
+<div class="row"><button type="button" class="main" id="pdf">Save PDF report</button><button type="button" id="csv1">Save intersections (CSV)</button><button type="button" id="csv2">Save samples with coordinates (CSV)</button></div><p role="status" id="said"></p>
+<h3 id="foundhead">Main intersections</h3><p class="note" id="rule"></p><table id="found"></table>
+<h3 id="rockhead">Average by rock type</h3><div class="bars" id="byrock"></div></section>
+
+<section data-tab="files" hidden><p class="big">Add your project's files, all at once if you can.</p>
+<p>CSV and Excel files both work. The tool works out what each one holds. Your files stay on this device, and are forgotten when you close the page.</p>
+<div class="row"><span class="pickfile">Choose files<input type="file" id="add" multiple accept=".csv,.txt,.tsv,.xlsx,.xls" aria-label="Choose files"></span><button type="button" id="sample">Go back to the sample project</button></div>
+<div class="row"><label>Lengths and coordinates are in<select id="unit"><option value="m">metres</option><option value="ft">feet</option></select></label></div><div id="ready" role="status" hidden><h3>What the tool has</h3><table id="readylist"></table><p id="readygo"></p></div><div id="tables"></div>
+<h3>What each file should hold</h3><table class="need"><tr><th>File</th><th>Columns</th></tr>
+<tr><td>Hole locations (collar)</td><td>Hole ID, easting, northing, elevation, depth</td></tr><tr><td>Hole directions (survey)</td><td>Hole ID, depth, azimuth, dip</td></tr><tr><td>Rock types (geology)</td><td>Hole ID, from, to, rock type</td></tr><tr><td>Sample results (assay)</td><td>Hole ID, from, to, sample ID, results such as Au_ppm</td></tr><tr><td>Lab's original results (optional)</td><td>Sample ID and results, as the lab sent them</td></tr><tr><td>List of control samples (optional)</td><td>Sample ID, type (standard, blank or duplicate), standard name, original sample</td></tr><tr><td>Certified values (optional)</td><td>Standard, element, value, standard deviation, unit</td></tr></table></section>
+</main>
+<script src="read.js"></script><script src="check.js"></script><script src="drill.js"></script><script src="control.js"></script><script src="draw.js"></script><script src="estimate.js"></script><script src="report.js"></script><script src="sample.js"></script><script src="app.js"></script>
+</body></html>
