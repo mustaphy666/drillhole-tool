@@ -1,5 +1,7 @@
 # Geomodel drillhole tool
 
+**[Open the tool](https://mustaphy666.github.io/drillhole-tool/)** in your browser, on a phone or computer.
+
 Takes a drilling project from raw files to a finished report, in a web browser. No installation, and your files stay on your device.
 
 **Early version.** It has been tried on two complete real projects and a few smaller data sets, not by working geologists. Check its results before you use them for anything that matters. [Suggestions are welcome](CONTRIBUTING.md).
@@ -11,7 +13,7 @@ Takes a drilling project from raw files to a finished report, in a web browser. 
 5. **Report:** a PDF with the main intersections, the rough estimate, map, sections at a true scale, logs and data check. Also CSV files for other software.
 
 ## Start
-1. Download this project (the green Code button, then Download ZIP), unpack it and open `app/index.html` in a browser on a computer. It starts with a made-up sample project with planted mistakes, so you can look around first.
+1. [Open the tool](https://mustaphy666.github.io/drillhole-tool/). To use a copy of your own instead, download this project (the green Code button, then Download ZIP), unpack it and open `app/index.html` in a browser on a computer. It starts with a made-up sample project with planted mistakes, so you can look around first.
 2. Under **Files**, add your own files, all at once if you can. The tool works out what each one holds, then lists what it has, what is missing and what that means. If it guesses wrong, choose the right file type or column there.
 3. Under **Check**, look at what it found. It never changes your files. Correct the original, then add it again.
 
